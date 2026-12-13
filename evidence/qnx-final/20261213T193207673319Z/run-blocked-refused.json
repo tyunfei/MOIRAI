@@ -1,0 +1,33 @@
+{
+  "http_status": 400,
+  "response": {
+    "error": "No verified policy to execute"
+  },
+  "request": {
+    "scenario": {
+      "slots": 2,
+      "available": 1,
+      "delay": 0,
+      "jobs": [
+        {
+          "id": "WAFER_A",
+          "ready": 0,
+          "deadline": 8,
+          "duration": 3,
+          "mask": 2,
+          "value": 90,
+          "mandatory": 1
+        },
+        {
+          "id": "WAFER_B",
+          "ready": 0,
+          "deadline": 12,
+          "duration": 3,
+          "mask": 3,
+          "value": 70,
+          "mandatory": 0
+        }
+      ]
+    }
+  }
+}

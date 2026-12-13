@@ -1,0 +1,9 @@
+{
+  "http_status": 200,
+  "response": {
+    "mode": "qnx",
+    "target": "QNX qnxqemu 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64",
+    "connected": true
+  },
+  "request": null
+}

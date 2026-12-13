@@ -1,0 +1,12 @@
+{"type":"event","platform":"qnx-native-pulse","event":"COORDINATOR_KILLED","agent":"COORDINATOR","agent_id":-1,"pid":17096737,"job":null,"slot":-1,"scheduled_tick":-1,"actual_ms":-281.489,"lateness_us":0}
+{"type":"event","platform":"qnx-native-pulse","event":"BUFFER_ARMED","agent":"BUFFER","agent_id":1,"pid":17096733,"job":null,"slot":-1,"scheduled_tick":0,"actual_ms":12.3858,"lateness_us":12385}
+{"type":"event","platform":"qnx-native-pulse","event":"CHAMBER_READY","agent":"CHAMBER","agent_id":2,"pid":17096734,"job":"WAFER_A","slot":0,"scheduled_tick":0,"actual_ms":12.6494,"lateness_us":12649}
+{"type":"event","platform":"qnx-native-pulse","event":"FEED_CLOSED","agent":"FEEDER","agent_id":0,"pid":17096732,"job":null,"slot":-1,"scheduled_tick":0,"actual_ms":12.6959,"lateness_us":12695}
+{"type":"event","platform":"qnx-native-pulse","event":"TRANSFER_START","agent":"TRANSFER","agent_id":8,"pid":17096736,"job":"WAFER_A","slot":0,"scheduled_tick":1,"actual_ms":121.377,"lateness_us":21376}
+{"type":"event","platform":"qnx-native-pulse","event":"CHAMBER_READY","agent":"CHAMBER","agent_id":3,"pid":17096735,"job":"WAFER_B","slot":1,"scheduled_tick":4,"actual_ms":403.749,"lateness_us":3749}
+{"type":"event","platform":"qnx-native-pulse","event":"TRANSFER_END","agent":"TRANSFER","agent_id":8,"pid":17096736,"job":"WAFER_A","slot":0,"scheduled_tick":4,"actual_ms":437.51,"lateness_us":37510}
+{"type":"event","platform":"qnx-native-pulse","event":"BUFFER_CAPTURE","agent":"BUFFER","agent_id":1,"pid":17096733,"job":"WAFER_A","slot":0,"scheduled_tick":5,"actual_ms":510.717,"lateness_us":10716}
+{"type":"event","platform":"qnx-native-pulse","event":"TRANSFER_START","agent":"TRANSFER","agent_id":8,"pid":17096736,"job":"WAFER_B","slot":1,"scheduled_tick":5,"actual_ms":511.21,"lateness_us":11210}
+{"type":"event","platform":"qnx-native-pulse","event":"TRANSFER_END","agent":"TRANSFER","agent_id":8,"pid":17096736,"job":"WAFER_B","slot":1,"scheduled_tick":8,"actual_ms":827.078,"lateness_us":27077}
+{"type":"event","platform":"qnx-native-pulse","event":"BUFFER_CAPTURE","agent":"BUFFER","agent_id":1,"pid":17096733,"job":"WAFER_B","slot":1,"scheduled_tick":9,"actual_ms":915.038,"lateness_us":15038}
+{"type":"summary","platform":"qnx-native-pulse","valid":true,"coordinator_pid":17096737,"lease_mode":"renewable-shared","heartbeats":4,"agents":5,"max_lateness_us":37510,"tick_ms":100,"stress":true,"scheduling_mode":"inherited","base_priority":10,"recovery_priority":10,"errors":[]}

@@ -1,0 +1,64 @@
+{
+  "http_status": 200,
+  "response": {
+    "nominal": {
+      "feasible": false,
+      "value": 0,
+      "nodes": 2,
+      "verified": false,
+      "admitted": [],
+      "deferred": [
+        "WAFER_A",
+        "WAFER_B"
+      ],
+      "transfers": [],
+      "events": []
+    },
+    "selected": {
+      "feasible": false,
+      "value": 0,
+      "nodes": 2,
+      "verified": false,
+      "admitted": [],
+      "deferred": [
+        "WAFER_A",
+        "WAFER_B"
+      ],
+      "transfers": [],
+      "events": []
+    },
+    "scenario_text": "MOIRAI1 2 1 0 2\nWAFER_A 0 8 3 2 90 1\nWAFER_B 0 12 3 3 70 0\n",
+    "robust": null,
+    "profile_names": [
+      "Current state"
+    ],
+    "policy_text": "PLAN1 0 0 0\n"
+  },
+  "request": {
+    "scenario": {
+      "slots": 2,
+      "available": 1,
+      "delay": 0,
+      "jobs": [
+        {
+          "id": "WAFER_A",
+          "ready": 0,
+          "deadline": 8,
+          "duration": 3,
+          "mask": 2,
+          "value": 90,
+          "mandatory": 1
+        },
+        {
+          "id": "WAFER_B",
+          "ready": 0,
+          "deadline": 12,
+          "duration": 3,
+          "mask": 3,
+          "value": 70,
+          "mandatory": 0
+        }
+      ]
+    }
+  }
+}

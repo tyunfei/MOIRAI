@@ -1,0 +1,112 @@
+# MOIRAI — The Threads of Survival
+
+**The future must survive the failure.**
+
+A QNX 8.0-native research prototype for recovery-aware admission control and distributed, timed contingency execution in a simulated semiconductor robotic processing cell. A software crash does not undo physical work. MOIRAI asks whether the obligations created by admitting a job can still be recovered if the coordinator disappears.
+
+**Category:** Robotics & Medical (industrial robotics) · **Target:** QNX 8.0.0, x86-64 QEMU · **Toolchain:** QNX SDP 8.0 `q++ -Vgcc_ntox86_64`, C++17 · **UI:** v3.12, Windows/Linux host · **License:** MIT
+
+## What makes it different
+
+- **CLOTHO — Admission:** distinguish mandatory in-flight work from optional new work; reject infeasible obligations and defer optional jobs when recovery capacity is insufficient.
+- **LACHESIS — Policy compilation:** exact bounded search over job order, buffer assignment and admitted subsets; robust admission across enumerated, observable fault profiles.
+- **ANANKE — Verification:** independent policy verifier and Python trace checker; invalid or incomplete recovery is reported, not certified.
+- **ATROPOS — Execution:** separate native agent processes, arming barrier, shared renewable lease, actual coordinator SIGKILL, prerequisite-gated recovery.
+- **CHRONOS — Timing:** QNX private channels, monotonic timer pulses, observed execution lateness and scheduling comparison.
+
+The local dashboard renders a simulated cell and replays measured process events received from QNX over SSH. It is not a live hardware telemetry stream. No external AI API, account, Node dependency or network asset download is required at runtime.
+
+## Native QNX evidence
+
+| Experiment | Observed result |
+|---|---:|
+| Latest native validation | 18/20 checks (all 17 non-stress checks passed; 1/3 stress runs passed) |
+| Earlier native validation | 19/20 checks |
+| Synthetic exact-vs-greedy benchmark | 3,000 cases, 0 reported invariant failures |
+| Aggregate modeled utility | 273,749 vs 219,674 (+24.62%) |
+| Cases improved | 986 |
+| Native planning latency (latest run) | median 5.071 µs; p99 28.178 µs |
+| Survivability Atlas | 63 model scenarios |
+| Scheduling comparison | 7/10 successful equal-priority; 7/10 isolated (one isolated startup failure without trace) |
+
+**Limitations:** CPU stress produces intermittent readiness, transfer-completion and heartbeat startup timeouts. Priority isolation was implemented and verified on QNX but did not demonstrate improved pass rate in this small experiment. All failures are retained. Utility is a synthetic weight, not actual yield, cost savings or production throughput. QEMU timing is empirical, not a certified bound. No physical machinery is connected.
+
+[Full experimental results and methodology](docs/RESULTS.md) · [Latest target identity](evidence/qnx-final/20261213T193207673319Z/target.json) · [Latest native report](evidence/qnx-final/20261213T193207673319Z/report.json) · [Successful native trace](evidence/qnx-final/20261213T193207673319Z/normal-1.jsonl) · [Failed stress response](evidence/qnx-final/20261213T193207673319Z/stress-2.json) · [Benchmark](evidence/qnx-final/20261213T193207673319Z/benchmark.json) · [Scheduling comparison](evidence/qnx-scheduling/20261213T192737432184Z/report.json)
+
+## Quick start: native QNX on Windows (tested configuration)
+
+Install your own licensed QNX SDP 8.0, x86-64 QEMU target image and QEMU; Python 3.10+, Windows OpenSSH Client and a modern browser. Configure the VM SSH forward and key as explained in [QNX setup](docs/QNX.md). Scripts default to `C:\moirai`, `C:\qnx800`, loopback port 2222, user `qnxuser` and an external key in `C:\QNXWorkspace`. Adapt installation paths as needed. Never include SDK images, licenses or private keys in this repository.
+
+From Windows Command Prompt in the repository, with QEMU running:
+
+```cmd
+scripts\build-deploy.cmd
+scripts\start-dashboard.cmd
+```
+
+Open http://127.0.0.1:8765, click the sphere and confirm QNX CONNECTED. Select Balanced production, compile, then execute coordinator termination and recovery. Keep the dashboard terminal and QEMU running. In another CMD:
+
+```cmd
+py -3 tools\final_validation.py
+```
+
+The suite records every outcome. For the scheduling comparison, stop the dashboard and avoid concurrent experiments:
+
+```cmd
+py -3 tools\compare_scheduling.py --repeats 10
+```
+
+See [QNX setup](docs/QNX.md) for manual target commands and [codelab](docs/CODELAB.md) for a guided exercise.
+
+## Portable host development (Linux / WSL)
+
+```sh
+make
+make test
+python3 tools/serve.py
+```
+
+This runs independent POSIX processes and labels their traces `posix-host`. It is useful for development, but **not native QNX evidence**. The server is loopback-only. Use Python 3.10+, a C++17 compiler, GNU make and a browser. Optional `node --check web/app.js` checks syntax only.
+
+```sh
+build/moirai plan scenarios/balanced.txt /tmp/balanced.policy
+build/moirai verify scenarios/balanced.txt /tmp/balanced.policy
+build/moirai run scenarios/balanced.txt /tmp/balanced.policy 100
+build/moirai robust scenarios/balanced.txt scenarios/delayed.txt scenarios/buffer_loss.txt
+build/moirai benchmark 3000 42
+```
+
+## Architecture and QNX-specific implementation
+
+```mermaid
+flowchart TD
+    A[Physical-obligation ledger] --> B[Exact and robust planner]
+    B --> C[Independent policy verifier]
+    C --> D[Preloaded local policies and arming]
+    D --> E[Coordinator renews shared lease]
+    E --> F[Coordinator SIGKILL and lease expiry]
+    F --> G[Independent feeder, chamber, transfer and buffer processes]
+    G --> H[Measured native trace and runtime checks]
+    H --> I[Independent Python trace checker]
+    I --> J[Host dashboard replay]
+```
+
+| File | Purpose |
+|---|---|
+| `src/planner.cpp`, `src/robust.cpp` | Exact constrained search and common admitted set across profiles |
+| `src/verifier.cpp` | Independent model feasibility checks |
+| `src/runtime.cpp` | Native `ChannelCreate`, `ConnectAttach`, `SIGEV_PULSE_INIT`, `timer_create`, `timer_settime`, `MsgReceivePulse`, and `pthread_setschedparam`; POSIX shared memory, fork and coordinator termination |
+| `src/benchmark.cpp` | Seeded synthetic comparison |
+| `tools/qnx_bridge.py`, `tools/serve.py` | Host SSH/API bridge to native executable |
+| `tools/verify_trace.py` | Independent structural and timing verification; not cryptographic provenance |
+| `web/` | Local interactive digital twin; Three.js r160 bundled with MIT notice |
+| `tests/` | Automated host regressions including independent exhaustive oracle |
+| `evidence/` | Retained native and host results, explicitly separated |
+
+The solver supports up to six jobs and six slots. Robust policies require the profile to be observable before arming; arbitrary failures after arming are outside the verified contract. See [engineering design](docs/ENGINEERING.md), [results](docs/RESULTS.md), [third-party notices](docs/THIRD_PARTY_LICENSES.txt) and [asset provenance](docs/ASSETS.md).
+
+## Reproducibility and responsible scope
+
+The native source was cross-compiled on Windows and executed on QNX 8.0.0 x86-64 QEMU. Evidence is provided as retained JSON/JSONL logs, with host results identified separately. The repository does not include SDK binaries or a QNX image. The exact compiler revision and original executable checksum were not captured with every historical trial. Trace validation does not authenticate provenance. This is an experimental software model, not a production controller, safety interlock or safety-certified device. Do not connect it to real industrial equipment.
+
+MIT license applies to original project code and documentation; third-party notices are retained. See [LICENSE](LICENSE).

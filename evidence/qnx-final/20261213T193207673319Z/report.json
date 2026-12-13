@@ -1,0 +1,102 @@
+[
+  {
+    "test": "target",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "test": "plan-balanced",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "test": "plan-default",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "test": "plan-compatibility",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "test": "plan-buffer_loss",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "test": "plan-blocked",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "test": "run-blocked-refused",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "test": "robust-profile-0",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "test": "robust-profile-1",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "test": "robust-profile-2",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "test": "robust-profile-3",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "test": "normal-1",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "test": "normal-2",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "test": "normal-3",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "test": "stress-1",
+    "pass": false,
+    "detail": "Unexpected response; inspect saved JSON"
+  },
+  {
+    "test": "stress-2",
+    "pass": false,
+    "detail": "agent: agent 8 TRANSFER_START WAFER_A: execution prerequisite timed out: feed/buffer/chamber readiness; observed_ms=715.439182; limit_ms=400.000000\nMOIRAI: heartbeat startup timeout"
+  },
+  {
+    "test": "stress-3",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "test": "robust-buffer-loss-run",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "test": "atlas",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "test": "benchmark",
+    "pass": true,
+    "detail": ""
+  }
+]

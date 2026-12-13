@@ -1,0 +1,12 @@
+{"type":"event","platform":"posix-host","event":"COORDINATOR_KILLED","agent":"COORDINATOR","agent_id":-1,"pid":853,"job":null,"slot":-1,"scheduled_tick":-1,"actual_ms":-1198.36,"lateness_us":0}
+{"type":"event","platform":"posix-host","event":"BUFFER_ARMED","agent":"BUFFER","agent_id":1,"pid":849,"job":null,"slot":-1,"scheduled_tick":0,"actual_ms":0.184622,"lateness_us":184}
+{"type":"event","platform":"posix-host","event":"CHAMBER_READY","agent":"CHAMBER","agent_id":2,"pid":850,"job":"WAFER_A","slot":0,"scheduled_tick":0,"actual_ms":0.184723,"lateness_us":184}
+{"type":"event","platform":"posix-host","event":"FEED_CLOSED","agent":"FEEDER","agent_id":0,"pid":848,"job":null,"slot":-1,"scheduled_tick":0,"actual_ms":0.239638,"lateness_us":239}
+{"type":"event","platform":"posix-host","event":"TRANSFER_START","agent":"TRANSFER","agent_id":8,"pid":852,"job":"WAFER_A","slot":0,"scheduled_tick":1,"actual_ms":80.0883,"lateness_us":88}
+{"type":"event","platform":"posix-host","event":"TRANSFER_END","agent":"TRANSFER","agent_id":8,"pid":852,"job":"WAFER_A","slot":0,"scheduled_tick":4,"actual_ms":320.217,"lateness_us":216}
+{"type":"event","platform":"posix-host","event":"CHAMBER_READY","agent":"CHAMBER","agent_id":3,"pid":851,"job":"WAFER_B","slot":1,"scheduled_tick":4,"actual_ms":320.87,"lateness_us":870}
+{"type":"event","platform":"posix-host","event":"BUFFER_CAPTURE","agent":"BUFFER","agent_id":1,"pid":849,"job":"WAFER_A","slot":0,"scheduled_tick":5,"actual_ms":400.145,"lateness_us":145}
+{"type":"event","platform":"posix-host","event":"TRANSFER_START","agent":"TRANSFER","agent_id":8,"pid":852,"job":"WAFER_B","slot":1,"scheduled_tick":5,"actual_ms":400.213,"lateness_us":213}
+{"type":"event","platform":"posix-host","event":"TRANSFER_END","agent":"TRANSFER","agent_id":8,"pid":852,"job":"WAFER_B","slot":1,"scheduled_tick":8,"actual_ms":640.368,"lateness_us":367}
+{"type":"event","platform":"posix-host","event":"BUFFER_CAPTURE","agent":"BUFFER","agent_id":1,"pid":849,"job":"WAFER_B","slot":1,"scheduled_tick":9,"actual_ms":720.106,"lateness_us":106}
+{"type":"summary","platform":"posix-host","valid":true,"coordinator_pid":853,"agents":5,"max_lateness_us":870,"tick_ms":80,"stress":false,"errors":[]}

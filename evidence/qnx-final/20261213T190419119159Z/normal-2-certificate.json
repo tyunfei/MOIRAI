@@ -1,0 +1,274 @@
+{
+  "scenario": "MOIRAI1 2 3 0 2\nWAFER_A 0 8 3 3 90 1\nWAFER_B 0 12 3 3 70 0\n",
+  "plan": {
+    "feasible": true,
+    "value": 160,
+    "nodes": 7,
+    "verified": true,
+    "admitted": [
+      "WAFER_A",
+      "WAFER_B"
+    ],
+    "deferred": [],
+    "transfers": [
+      {
+        "job": "WAFER_A",
+        "index": 0,
+        "slot": 0,
+        "start": 1,
+        "end": 4,
+        "deadline": 8,
+        "slack": 3
+      },
+      {
+        "job": "WAFER_B",
+        "index": 1,
+        "slot": 1,
+        "start": 5,
+        "end": 8,
+        "deadline": 12,
+        "slack": 3
+      }
+    ],
+    "events": [
+      {
+        "tick": 0,
+        "agent": "FEEDER",
+        "agent_id": 0,
+        "job": null,
+        "slot": -1,
+        "event": "FEED_CLOSED"
+      },
+      {
+        "tick": 0,
+        "agent": "BUFFER",
+        "agent_id": 1,
+        "job": null,
+        "slot": -1,
+        "event": "BUFFER_ARMED"
+      },
+      {
+        "tick": 0,
+        "agent": "CHAMBER",
+        "agent_id": 2,
+        "job": "WAFER_A",
+        "slot": 0,
+        "event": "CHAMBER_READY"
+      },
+      {
+        "tick": 1,
+        "agent": "TRANSFER",
+        "agent_id": 8,
+        "job": "WAFER_A",
+        "slot": 0,
+        "event": "TRANSFER_START"
+      },
+      {
+        "tick": 4,
+        "agent": "CHAMBER",
+        "agent_id": 3,
+        "job": "WAFER_B",
+        "slot": 1,
+        "event": "CHAMBER_READY"
+      },
+      {
+        "tick": 4,
+        "agent": "TRANSFER",
+        "agent_id": 8,
+        "job": "WAFER_A",
+        "slot": 0,
+        "event": "TRANSFER_END"
+      },
+      {
+        "tick": 5,
+        "agent": "BUFFER",
+        "agent_id": 1,
+        "job": "WAFER_A",
+        "slot": 0,
+        "event": "BUFFER_CAPTURE"
+      },
+      {
+        "tick": 5,
+        "agent": "TRANSFER",
+        "agent_id": 8,
+        "job": "WAFER_B",
+        "slot": 1,
+        "event": "TRANSFER_START"
+      },
+      {
+        "tick": 8,
+        "agent": "TRANSFER",
+        "agent_id": 8,
+        "job": "WAFER_B",
+        "slot": 1,
+        "event": "TRANSFER_END"
+      },
+      {
+        "tick": 9,
+        "agent": "BUFFER",
+        "agent_id": 1,
+        "job": "WAFER_B",
+        "slot": 1,
+        "event": "BUFFER_CAPTURE"
+      }
+    ]
+  },
+  "trace": [
+    {
+      "type": "event",
+      "platform": "qnx-native-pulse",
+      "event": "COORDINATOR_KILLED",
+      "agent": "COORDINATOR",
+      "agent_id": -1,
+      "pid": 13217825,
+      "job": null,
+      "slot": -1,
+      "scheduled_tick": -1,
+      "actual_ms": -280.988,
+      "lateness_us": 0
+    },
+    {
+      "type": "event",
+      "platform": "qnx-native-pulse",
+      "event": "BUFFER_ARMED",
+      "agent": "BUFFER",
+      "agent_id": 1,
+      "pid": 13217821,
+      "job": null,
+      "slot": -1,
+      "scheduled_tick": 0,
+      "actual_ms": 1.17638,
+      "lateness_us": 1176
+    },
+    {
+      "type": "event",
+      "platform": "qnx-native-pulse",
+      "event": "CHAMBER_READY",
+      "agent": "CHAMBER",
+      "agent_id": 2,
+      "pid": 13217822,
+      "job": "WAFER_A",
+      "slot": 0,
+      "scheduled_tick": 0,
+      "actual_ms": 2.50845,
+      "lateness_us": 2508
+    },
+    {
+      "type": "event",
+      "platform": "qnx-native-pulse",
+      "event": "FEED_CLOSED",
+      "agent": "FEEDER",
+      "agent_id": 0,
+      "pid": 13217820,
+      "job": null,
+      "slot": -1,
+      "scheduled_tick": 0,
+      "actual_ms": 2.70249,
+      "lateness_us": 2702
+    },
+    {
+      "type": "event",
+      "platform": "qnx-native-pulse",
+      "event": "TRANSFER_START",
+      "agent": "TRANSFER",
+      "agent_id": 8,
+      "pid": 13217824,
+      "job": "WAFER_A",
+      "slot": 0,
+      "scheduled_tick": 1,
+      "actual_ms": 111.954,
+      "lateness_us": 11954
+    },
+    {
+      "type": "event",
+      "platform": "qnx-native-pulse",
+      "event": "CHAMBER_READY",
+      "agent": "CHAMBER",
+      "agent_id": 3,
+      "pid": 13217823,
+      "job": "WAFER_B",
+      "slot": 1,
+      "scheduled_tick": 4,
+      "actual_ms": 402.87,
+      "lateness_us": 2869
+    },
+    {
+      "type": "event",
+      "platform": "qnx-native-pulse",
+      "event": "TRANSFER_END",
+      "agent": "TRANSFER",
+      "agent_id": 8,
+      "pid": 13217824,
+      "job": "WAFER_A",
+      "slot": 0,
+      "scheduled_tick": 4,
+      "actual_ms": 415.808,
+      "lateness_us": 15808
+    },
+    {
+      "type": "event",
+      "platform": "qnx-native-pulse",
+      "event": "BUFFER_CAPTURE",
+      "agent": "BUFFER",
+      "agent_id": 1,
+      "pid": 13217821,
+      "job": "WAFER_A",
+      "slot": 0,
+      "scheduled_tick": 5,
+      "actual_ms": 507.432,
+      "lateness_us": 7432
+    },
+    {
+      "type": "event",
+      "platform": "qnx-native-pulse",
+      "event": "TRANSFER_START",
+      "agent": "TRANSFER",
+      "agent_id": 8,
+      "pid": 13217824,
+      "job": "WAFER_B",
+      "slot": 1,
+      "scheduled_tick": 5,
+      "actual_ms": 507.745,
+      "lateness_us": 7745
+    },
+    {
+      "type": "event",
+      "platform": "qnx-native-pulse",
+      "event": "TRANSFER_END",
+      "agent": "TRANSFER",
+      "agent_id": 8,
+      "pid": 13217824,
+      "job": "WAFER_B",
+      "slot": 1,
+      "scheduled_tick": 8,
+      "actual_ms": 816.492,
+      "lateness_us": 16491
+    },
+    {
+      "type": "event",
+      "platform": "qnx-native-pulse",
+      "event": "BUFFER_CAPTURE",
+      "agent": "BUFFER",
+      "agent_id": 1,
+      "pid": 13217821,
+      "job": "WAFER_B",
+      "slot": 1,
+      "scheduled_tick": 9,
+      "actual_ms": 911.834,
+      "lateness_us": 11833
+    },
+    {
+      "type": "summary",
+      "platform": "qnx-native-pulse",
+      "valid": true,
+      "coordinator_pid": 13217825,
+      "lease_mode": "renewable-shared",
+      "heartbeats": 4,
+      "agents": 5,
+      "max_lateness_us": 16491,
+      "tick_ms": 100,
+      "stress": false,
+      "errors": []
+    }
+  ]
+}

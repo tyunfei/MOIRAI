@@ -1,0 +1,2 @@
+Browser smoke test: nominal compile, robust profile, process execution, replay, independent trace import, blocked state, benchmark passed; no JS errors.
+Chromium used a Python HTTP bridge because this sandbox blocks direct browser localhost navigation. Local HTTP endpoints exercised via Python.

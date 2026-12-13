@@ -1,0 +1,11 @@
+name: Host verification
+on: [push, pull_request]
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make
+      - run: make test
+      - run: build/moirai benchmark 3000 42
+      - run: node --check web/app.js

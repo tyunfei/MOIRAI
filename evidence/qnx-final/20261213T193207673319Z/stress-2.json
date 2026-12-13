@@ -1,0 +1,35 @@
+{
+  "http_status": 400,
+  "response": {
+    "error": "agent: agent 8 TRANSFER_START WAFER_A: execution prerequisite timed out: feed/buffer/chamber readiness; observed_ms=715.439182; limit_ms=400.000000\nMOIRAI: heartbeat startup timeout"
+  },
+  "request": {
+    "scenario": {
+      "slots": 2,
+      "available": 3,
+      "delay": 0,
+      "jobs": [
+        {
+          "id": "WAFER_A",
+          "ready": 0,
+          "deadline": 8,
+          "duration": 3,
+          "mask": 3,
+          "value": 90,
+          "mandatory": 1
+        },
+        {
+          "id": "WAFER_B",
+          "ready": 0,
+          "deadline": 12,
+          "duration": 3,
+          "mask": 3,
+          "value": 70,
+          "mandatory": 0
+        }
+      ]
+    },
+    "tick_ms": 100,
+    "stress": true
+  }
+}

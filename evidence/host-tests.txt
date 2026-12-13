@@ -1,0 +1,16 @@
+python3 -m unittest discover -s tests -v
+test_balanced (test_moirai.Tests.test_balanced) ... ok
+test_benchmark (test_moirai.Tests.test_benchmark) ... ok
+test_compatibility (test_moirai.Tests.test_compatibility) ... ok
+test_deadline_admission (test_moirai.Tests.test_deadline_admission) ... ok
+test_impossible (test_moirai.Tests.test_impossible) ... ok
+test_input_validation (test_moirai.Tests.test_input_validation) ... ok
+test_oracle (test_moirai.Tests.test_oracle) ... ok
+test_robust (test_moirai.Tests.test_robust) ... ok
+test_runtime (test_moirai.Tests.test_runtime) ... ok
+test_tamper (test_moirai.Tests.test_tamper) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.525s
+
+OK

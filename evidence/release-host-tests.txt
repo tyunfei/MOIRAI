@@ -1,0 +1,28 @@
+mkdir -p build
+g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic src/main.cpp src/planner.cpp src/verifier.cpp src/runtime.cpp src/benchmark.cpp src/robust.cpp -o build/moirai -pthread
+python3 -m unittest discover -s tests -v
+test_dashboard_routes (test_dashboard_routes.RouteTests.test_dashboard_routes) ... 127.0.0.1 - - [13/Dec/2026 19:42:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 19:42:06] "GET /?utm_source=chatgpt.com HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 19:42:06] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 19:42:06] "GET /app.js?v=2 HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 19:42:06] "GET /style.css?v=2 HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 19:42:06] "GET /unknown?x=1 HTTP/1.1" 404 -
+ok
+test_atlas (test_moirai.Tests.test_atlas) ... ok
+test_balanced (test_moirai.Tests.test_balanced) ... ok
+test_benchmark (test_moirai.Tests.test_benchmark) ... ok
+test_compatibility (test_moirai.Tests.test_compatibility) ... ok
+test_deadline_admission (test_moirai.Tests.test_deadline_admission) ... ok
+test_impossible (test_moirai.Tests.test_impossible) ... ok
+test_input_validation (test_moirai.Tests.test_input_validation) ... ok
+test_oracle (test_moirai.Tests.test_oracle) ... ok
+test_robust (test_moirai.Tests.test_robust) ... ok
+test_runtime (test_moirai.Tests.test_runtime) ... ok
+test_tamper (test_moirai.Tests.test_tamper) ... ok
+test_invalid_command (test_qnx_bridge.BridgeTests.test_invalid_command) ... ok
+test_roundtrip (test_qnx_bridge.BridgeTests.test_roundtrip) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 3.190s
+
+OK

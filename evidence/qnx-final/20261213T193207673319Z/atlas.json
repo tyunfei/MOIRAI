@@ -1,0 +1,540 @@
+{
+  "http_status": 200,
+  "response": {
+    "deadline_base": 8,
+    "cells": [
+      {
+        "delay": 0,
+        "deadline": 5,
+        "feasible": false,
+        "verified": false,
+        "value": 0,
+        "admitted": 0
+      },
+      {
+        "delay": 0,
+        "deadline": 6,
+        "feasible": true,
+        "verified": true,
+        "value": 160,
+        "admitted": 2
+      },
+      {
+        "delay": 0,
+        "deadline": 7,
+        "feasible": true,
+        "verified": true,
+        "value": 160,
+        "admitted": 2
+      },
+      {
+        "delay": 0,
+        "deadline": 8,
+        "feasible": true,
+        "verified": true,
+        "value": 160,
+        "admitted": 2
+      },
+      {
+        "delay": 0,
+        "deadline": 9,
+        "feasible": true,
+        "verified": true,
+        "value": 160,
+        "admitted": 2
+      },
+      {
+        "delay": 0,
+        "deadline": 10,
+        "feasible": true,
+        "verified": true,
+        "value": 160,
+        "admitted": 2
+      },
+      {
+        "delay": 0,
+        "deadline": 11,
+        "feasible": true,
+        "verified": true,
+        "value": 160,
+        "admitted": 2
+      },
+      {
+        "delay": 0,
+        "deadline": 12,
+        "feasible": true,
+        "verified": true,
+        "value": 160,
+        "admitted": 2
+      },
+      {
+        "delay": 0,
+        "deadline": 13,
+        "feasible": true,
+        "verified": true,
+        "value": 160,
+        "admitted": 2
+      },
+      {
+        "delay": 1,
+        "deadline": 5,
+        "feasible": false,
+        "verified": false,
+        "value": 0,
+        "admitted": 0
+      },
+      {
+        "delay": 1,
+        "deadline": 6,
+        "feasible": false,
+        "verified": false,
+        "value": 0,
+        "admitted": 0
+      },
+      {
+        "delay": 1,
+        "deadline": 7,
+        "feasible": true,
+        "verified": true,
+        "value": 160,
+        "admitted": 2
+      },
+      {
+        "delay": 1,
+        "deadline": 8,
+        "feasible": true,
+        "verified": true,
+        "value": 160,
+        "admitted": 2
+      },
+      {
+        "delay": 1,
+        "deadline": 9,
+        "feasible": true,
+        "verified": true,
+        "value": 160,
+        "admitted": 2
+      },
+      {
+        "delay": 1,
+        "deadline": 10,
+        "feasible": true,
+        "verified": true,
+        "value": 160,
+        "admitted": 2
+      },
+      {
+        "delay": 1,
+        "deadline": 11,
+        "feasible": true,
+        "verified": true,
+        "value": 160,
+        "admitted": 2
+      },
+      {
+        "delay": 1,
+        "deadline": 12,
+        "feasible": true,
+        "verified": true,
+        "value": 160,
+        "admitted": 2
+      },
+      {
+        "delay": 1,
+        "deadline": 13,
+        "feasible": true,
+        "verified": true,
+        "value": 160,
+        "admitted": 2
+      },
+      {
+        "delay": 2,
+        "deadline": 5,
+        "feasible": false,
+        "verified": false,
+        "value": 0,
+        "admitted": 0
+      },
+      {
+        "delay": 2,
+        "deadline": 6,
+        "feasible": false,
+        "verified": false,
+        "value": 0,
+        "admitted": 0
+      },
+      {
+        "delay": 2,
+        "deadline": 7,
+        "feasible": false,
+        "verified": false,
+        "value": 0,
+        "admitted": 0
+      },
+      {
+        "delay": 2,
+        "deadline": 8,
+        "feasible": true,
+        "verified": true,
+        "value": 90,
+        "admitted": 1
+      },
+      {
+        "delay": 2,
+        "deadline": 9,
+        "feasible": true,
+        "verified": true,
+        "value": 90,
+        "admitted": 1
+      },
+      {
+        "delay": 2,
+        "deadline": 10,
+        "feasible": true,
+        "verified": true,
+        "value": 90,
+        "admitted": 1
+      },
+      {
+        "delay": 2,
+        "deadline": 11,
+        "feasible": true,
+        "verified": true,
+        "value": 90,
+        "admitted": 1
+      },
+      {
+        "delay": 2,
+        "deadline": 12,
+        "feasible": true,
+        "verified": true,
+        "value": 90,
+        "admitted": 1
+      },
+      {
+        "delay": 2,
+        "deadline": 13,
+        "feasible": true,
+        "verified": true,
+        "value": 90,
+        "admitted": 1
+      },
+      {
+        "delay": 3,
+        "deadline": 5,
+        "feasible": false,
+        "verified": false,
+        "value": 0,
+        "admitted": 0
+      },
+      {
+        "delay": 3,
+        "deadline": 6,
+        "feasible": false,
+        "verified": false,
+        "value": 0,
+        "admitted": 0
+      },
+      {
+        "delay": 3,
+        "deadline": 7,
+        "feasible": false,
+        "verified": false,
+        "value": 0,
+        "admitted": 0
+      },
+      {
+        "delay": 3,
+        "deadline": 8,
+        "feasible": false,
+        "verified": false,
+        "value": 0,
+        "admitted": 0
+      },
+      {
+        "delay": 3,
+        "deadline": 9,
+        "feasible": true,
+        "verified": true,
+        "value": 90,
+        "admitted": 1
+      },
+      {
+        "delay": 3,
+        "deadline": 10,
+        "feasible": true,
+        "verified": true,
+        "value": 90,
+        "admitted": 1
+      },
+      {
+        "delay": 3,
+        "deadline": 11,
+        "feasible": true,
+        "verified": true,
+        "value": 90,
+        "admitted": 1
+      },
+      {
+        "delay": 3,
+        "deadline": 12,
+        "feasible": true,
+        "verified": true,
+        "value": 90,
+        "admitted": 1
+      },
+      {
+        "delay": 3,
+        "deadline": 13,
+        "feasible": true,
+        "verified": true,
+        "value": 90,
+        "admitted": 1
+      },
+      {
+        "delay": 4,
+        "deadline": 5,
+        "feasible": false,
+        "verified": false,
+        "value": 0,
+        "admitted": 0
+      },
+      {
+        "delay": 4,
+        "deadline": 6,
+        "feasible": false,
+        "verified": false,
+        "value": 0,
+        "admitted": 0
+      },
+      {
+        "delay": 4,
+        "deadline": 7,
+        "feasible": false,
+        "verified": false,
+        "value": 0,
+        "admitted": 0
+      },
+      {
+        "delay": 4,
+        "deadline": 8,
+        "feasible": false,
+        "verified": false,
+        "value": 0,
+        "admitted": 0
+      },
+      {
+        "delay": 4,
+        "deadline": 9,
+        "feasible": false,
+        "verified": false,
+        "value": 0,
+        "admitted": 0
+      },
+      {
+        "delay": 4,
+        "deadline": 10,
+        "feasible": true,
+        "verified": true,
+        "value": 90,
+        "admitted": 1
+      },
+      {
+        "delay": 4,
+        "deadline": 11,
+        "feasible": true,
+        "verified": true,
+        "value": 90,
+        "admitted": 1
+      },
+      {
+        "delay": 4,
+        "deadline": 12,
+        "feasible": true,
+        "verified": true,
+        "value": 90,
+        "admitted": 1
+      },
+      {
+        "delay": 4,
+        "deadline": 13,
+        "feasible": true,
+        "verified": true,
+        "value": 90,
+        "admitted": 1
+      },
+      {
+        "delay": 5,
+        "deadline": 5,
+        "feasible": false,
+        "verified": false,
+        "value": 0,
+        "admitted": 0
+      },
+      {
+        "delay": 5,
+        "deadline": 6,
+        "feasible": false,
+        "verified": false,
+        "value": 0,
+        "admitted": 0
+      },
+      {
+        "delay": 5,
+        "deadline": 7,
+        "feasible": false,
+        "verified": false,
+        "value": 0,
+        "admitted": 0
+      },
+      {
+        "delay": 5,
+        "deadline": 8,
+        "feasible": false,
+        "verified": false,
+        "value": 0,
+        "admitted": 0
+      },
+      {
+        "delay": 5,
+        "deadline": 9,
+        "feasible": false,
+        "verified": false,
+        "value": 0,
+        "admitted": 0
+      },
+      {
+        "delay": 5,
+        "deadline": 10,
+        "feasible": false,
+        "verified": false,
+        "value": 0,
+        "admitted": 0
+      },
+      {
+        "delay": 5,
+        "deadline": 11,
+        "feasible": true,
+        "verified": true,
+        "value": 90,
+        "admitted": 1
+      },
+      {
+        "delay": 5,
+        "deadline": 12,
+        "feasible": true,
+        "verified": true,
+        "value": 90,
+        "admitted": 1
+      },
+      {
+        "delay": 5,
+        "deadline": 13,
+        "feasible": true,
+        "verified": true,
+        "value": 90,
+        "admitted": 1
+      },
+      {
+        "delay": 6,
+        "deadline": 5,
+        "feasible": false,
+        "verified": false,
+        "value": 0,
+        "admitted": 0
+      },
+      {
+        "delay": 6,
+        "deadline": 6,
+        "feasible": false,
+        "verified": false,
+        "value": 0,
+        "admitted": 0
+      },
+      {
+        "delay": 6,
+        "deadline": 7,
+        "feasible": false,
+        "verified": false,
+        "value": 0,
+        "admitted": 0
+      },
+      {
+        "delay": 6,
+        "deadline": 8,
+        "feasible": false,
+        "verified": false,
+        "value": 0,
+        "admitted": 0
+      },
+      {
+        "delay": 6,
+        "deadline": 9,
+        "feasible": false,
+        "verified": false,
+        "value": 0,
+        "admitted": 0
+      },
+      {
+        "delay": 6,
+        "deadline": 10,
+        "feasible": false,
+        "verified": false,
+        "value": 0,
+        "admitted": 0
+      },
+      {
+        "delay": 6,
+        "deadline": 11,
+        "feasible": false,
+        "verified": false,
+        "value": 0,
+        "admitted": 0
+      },
+      {
+        "delay": 6,
+        "deadline": 12,
+        "feasible": true,
+        "verified": true,
+        "value": 90,
+        "admitted": 1
+      },
+      {
+        "delay": 6,
+        "deadline": 13,
+        "feasible": true,
+        "verified": true,
+        "value": 90,
+        "admitted": 1
+      }
+    ],
+    "platform": "qnx"
+  },
+  "request": {
+    "scenario": {
+      "slots": 2,
+      "available": 3,
+      "delay": 0,
+      "jobs": [
+        {
+          "id": "WAFER_A",
+          "ready": 0,
+          "deadline": 8,
+          "duration": 3,
+          "mask": 3,
+          "value": 90,
+          "mandatory": 1
+        },
+        {
+          "id": "WAFER_B",
+          "ready": 0,
+          "deadline": 12,
+          "duration": 3,
+          "mask": 3,
+          "value": 70,
+          "mandatory": 0
+        }
+      ]
+    }
+  }
+}

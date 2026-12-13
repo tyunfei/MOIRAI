@@ -1,0 +1,2 @@
+agent: agent: agent 8 TRANSFER_START WAFER_A: insufficient remaining transfer marginagent 1 BUFFER_CAPTURE WAFER_A: execution prerequisite timed out: transfer completion; observed_ms=2336.207663; limit_ms=800.000000
+

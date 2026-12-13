@@ -1,0 +1,182 @@
+{
+  "scenario": "MOIRAI1 2 2 0 2\nWAFER_A 0 8 3 3 90 1\nWAFER_B 0 12 3 3 70 0\n",
+  "plan": {
+    "feasible": true,
+    "value": 90,
+    "nodes": 2,
+    "verified": true,
+    "admitted": [
+      "WAFER_A"
+    ],
+    "deferred": [
+      "WAFER_B"
+    ],
+    "transfers": [
+      {
+        "job": "WAFER_A",
+        "index": 0,
+        "slot": 1,
+        "start": 1,
+        "end": 4,
+        "deadline": 8,
+        "slack": 3
+      }
+    ],
+    "events": [
+      {
+        "tick": 0,
+        "agent": "FEEDER",
+        "agent_id": 0,
+        "job": null,
+        "slot": -1,
+        "event": "FEED_CLOSED"
+      },
+      {
+        "tick": 0,
+        "agent": "BUFFER",
+        "agent_id": 1,
+        "job": null,
+        "slot": -1,
+        "event": "BUFFER_ARMED"
+      },
+      {
+        "tick": 0,
+        "agent": "CHAMBER",
+        "agent_id": 2,
+        "job": "WAFER_A",
+        "slot": 1,
+        "event": "CHAMBER_READY"
+      },
+      {
+        "tick": 1,
+        "agent": "TRANSFER",
+        "agent_id": 8,
+        "job": "WAFER_A",
+        "slot": 1,
+        "event": "TRANSFER_START"
+      },
+      {
+        "tick": 4,
+        "agent": "TRANSFER",
+        "agent_id": 8,
+        "job": "WAFER_A",
+        "slot": 1,
+        "event": "TRANSFER_END"
+      },
+      {
+        "tick": 5,
+        "agent": "BUFFER",
+        "agent_id": 1,
+        "job": "WAFER_A",
+        "slot": 1,
+        "event": "BUFFER_CAPTURE"
+      }
+    ]
+  },
+  "trace": [
+    {
+      "type": "event",
+      "platform": "qnx-native-pulse",
+      "event": "COORDINATOR_KILLED",
+      "agent": "COORDINATOR",
+      "agent_id": -1,
+      "pid": 15237152,
+      "job": null,
+      "slot": -1,
+      "scheduled_tick": -1,
+      "actual_ms": -258.536,
+      "lateness_us": 0
+    },
+    {
+      "type": "event",
+      "platform": "qnx-native-pulse",
+      "event": "BUFFER_ARMED",
+      "agent": "BUFFER",
+      "agent_id": 1,
+      "pid": 15237149,
+      "job": null,
+      "slot": -1,
+      "scheduled_tick": 0,
+      "actual_ms": 13.9959,
+      "lateness_us": 13995
+    },
+    {
+      "type": "event",
+      "platform": "qnx-native-pulse",
+      "event": "CHAMBER_READY",
+      "agent": "CHAMBER",
+      "agent_id": 2,
+      "pid": 15237150,
+      "job": "WAFER_A",
+      "slot": 1,
+      "scheduled_tick": 0,
+      "actual_ms": 14.2436,
+      "lateness_us": 14243
+    },
+    {
+      "type": "event",
+      "platform": "qnx-native-pulse",
+      "event": "FEED_CLOSED",
+      "agent": "FEEDER",
+      "agent_id": 0,
+      "pid": 15237148,
+      "job": null,
+      "slot": -1,
+      "scheduled_tick": 0,
+      "actual_ms": 15.6293,
+      "lateness_us": 15629
+    },
+    {
+      "type": "event",
+      "platform": "qnx-native-pulse",
+      "event": "TRANSFER_START",
+      "agent": "TRANSFER",
+      "agent_id": 8,
+      "pid": 15237151,
+      "job": "WAFER_A",
+      "slot": 1,
+      "scheduled_tick": 1,
+      "actual_ms": 103.054,
+      "lateness_us": 3054
+    },
+    {
+      "type": "event",
+      "platform": "qnx-native-pulse",
+      "event": "TRANSFER_END",
+      "agent": "TRANSFER",
+      "agent_id": 8,
+      "pid": 15237151,
+      "job": "WAFER_A",
+      "slot": 1,
+      "scheduled_tick": 4,
+      "actual_ms": 412.807,
+      "lateness_us": 12807
+    },
+    {
+      "type": "event",
+      "platform": "qnx-native-pulse",
+      "event": "BUFFER_CAPTURE",
+      "agent": "BUFFER",
+      "agent_id": 1,
+      "pid": 15237149,
+      "job": "WAFER_A",
+      "slot": 1,
+      "scheduled_tick": 5,
+      "actual_ms": 510.08,
+      "lateness_us": 10080
+    },
+    {
+      "type": "summary",
+      "platform": "qnx-native-pulse",
+      "valid": true,
+      "coordinator_pid": 15237152,
+      "lease_mode": "renewable-shared",
+      "heartbeats": 4,
+      "agents": 4,
+      "max_lateness_us": 15629,
+      "tick_ms": 100,
+      "stress": false,
+      "errors": []
+    }
+  ]
+}

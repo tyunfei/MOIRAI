@@ -1,0 +1,1 @@
+agent: agent 1 BUFFER_CAPTURE WAFER_B: execution prerequisite timed out: transfer completion; observed_ms=1216.548112; limit_ms=1200.000000

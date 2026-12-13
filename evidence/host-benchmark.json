@@ -1,0 +1,1 @@
+{"cases":3000,"seed":42,"exact_feasible":2332,"greedy_feasible":2332,"exact_utility":273749,"greedy_utility":219674,"exact_better_cases":986,"invariant_failures":0,"search_nodes":42063,"p50_us":0.473,"p95_us":2.915,"p99_us":6.139,"max_us":216.054}

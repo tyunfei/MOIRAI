@@ -1,0 +1,14 @@
+build/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.ppk
+*.bak
+*.zip
+moirai_web_backup/
+moirai_vm_key*

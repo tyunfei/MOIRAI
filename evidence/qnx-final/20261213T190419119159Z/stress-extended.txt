@@ -1,0 +1,14 @@
+RUN-1
+agent: execution prerequisite timed out
+{"type":"event","platform":"qnx-native-pulse","event":"COORDINATOR_KILLED","agent":"COORDINATOR","agent_id":-1,"pid":15888418,"job":null,"slot":-1,"scheduled_tick":-1,"actual_ms":-286.964,"lateness_us":0}
+{"type":"event","platform":"qnx-native-pulse","event":"CHAMBER_READY","agent":"CHAMBER","agent_id":2,"pid":15888415,"job":"WAFER_A","slot":0,"scheduled_tick":0,"actual_ms":6.47185,"lateness_us":6471}
+{"type":"event","platform":"qnx-native-pulse","event":"BUFFER_ARMED","agent":"BUFFER","agent_id":1,"pid":15888414,"job":null,"slot":-1,"scheduled_tick":0,"actual_ms":6.72145,"lateness_us":6721}
+{"type":"event","platform":"qnx-native-pulse","event":"FEED_CLOSED","agent":"FEEDER","agent_id":0,"pid":15888413,"job":null,"slot":-1,"scheduled_tick":0,"actual_ms":9.02476,"lateness_us":9024}
+{"type":"event","platform":"qnx-native-pulse","event":"TRANSFER_START","agent":"TRANSFER","agent_id":8,"pid":15888417,"job":"WAFER_A","slot":0,"scheduled_tick":1,"actual_ms":115.837,"lateness_us":15837}
+{"type":"event","platform":"qnx-native-pulse","event":"CHAMBER_READY","agent":"CHAMBER","agent_id":3,"pid":15888416,"job":"WAFER_B","slot":1,"scheduled_tick":4,"actual_ms":415.107,"lateness_us":15107}
+{"type":"event","platform":"qnx-native-pulse","event":"TRANSFER_END","agent":"TRANSFER","agent_id":8,"pid":15888417,"job":"WAFER_A","slot":0,"scheduled_tick":4,"actual_ms":432.525,"lateness_us":32524}
+{"type":"event","platform":"qnx-native-pulse","event":"TRANSFER_START","agent":"TRANSFER","agent_id":8,"pid":15888417,"job":"WAFER_B","slot":1,"scheduled_tick":5,"actual_ms":664.65,"lateness_us":164650}
+{"type":"event","platform":"qnx-native-pulse","event":"BUFFER_CAPTURE","agent":"BUFFER","agent_id":1,"pid":15888414,"job":"WAFER_A","slot":0,"scheduled_tick":5,"actual_ms":665.03,"lateness_us":165029}
+{"type":"event","platform":"qnx-native-pulse","event":"TRANSFER_END","agent":"TRANSFER","agent_id":8,"pid":15888417,"job":"WAFER_B","slot":1,"scheduled_tick":8,"actual_ms":1026.77,"lateness_us":226768}
+{"type":"summary","platform":"qnx-native-pulse","valid":false,"coordinator_pid":15888418,"lease_mode":"renewable-shared","heartbeats":4,"agents":5,"max_lateness_us":226768,"tick_ms":100,"stress":true,"errors":["agent failed","missing or extra events","actual physical-event ordering or deadline violation: WAFER_B"]}
+exit=5

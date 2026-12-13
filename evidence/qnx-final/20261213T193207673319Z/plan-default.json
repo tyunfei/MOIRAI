@@ -1,0 +1,184 @@
+{
+  "http_status": 200,
+  "response": {
+    "nominal": {
+      "feasible": true,
+      "value": 90,
+      "nodes": 5,
+      "verified": true,
+      "admitted": [
+        "WAFER_A"
+      ],
+      "deferred": [
+        "WAFER_B"
+      ],
+      "transfers": [
+        {
+          "job": "WAFER_A",
+          "index": 0,
+          "slot": 0,
+          "start": 1,
+          "end": 4,
+          "deadline": 8,
+          "slack": 3
+        }
+      ],
+      "events": [
+        {
+          "tick": 0,
+          "agent": "FEEDER",
+          "agent_id": 0,
+          "job": null,
+          "slot": -1,
+          "event": "FEED_CLOSED"
+        },
+        {
+          "tick": 0,
+          "agent": "BUFFER",
+          "agent_id": 1,
+          "job": null,
+          "slot": -1,
+          "event": "BUFFER_ARMED"
+        },
+        {
+          "tick": 0,
+          "agent": "CHAMBER",
+          "agent_id": 2,
+          "job": "WAFER_A",
+          "slot": 0,
+          "event": "CHAMBER_READY"
+        },
+        {
+          "tick": 1,
+          "agent": "TRANSFER",
+          "agent_id": 8,
+          "job": "WAFER_A",
+          "slot": 0,
+          "event": "TRANSFER_START"
+        },
+        {
+          "tick": 4,
+          "agent": "TRANSFER",
+          "agent_id": 8,
+          "job": "WAFER_A",
+          "slot": 0,
+          "event": "TRANSFER_END"
+        },
+        {
+          "tick": 5,
+          "agent": "BUFFER",
+          "agent_id": 1,
+          "job": "WAFER_A",
+          "slot": 0,
+          "event": "BUFFER_CAPTURE"
+        }
+      ]
+    },
+    "selected": {
+      "feasible": true,
+      "value": 90,
+      "nodes": 5,
+      "verified": true,
+      "admitted": [
+        "WAFER_A"
+      ],
+      "deferred": [
+        "WAFER_B"
+      ],
+      "transfers": [
+        {
+          "job": "WAFER_A",
+          "index": 0,
+          "slot": 0,
+          "start": 1,
+          "end": 4,
+          "deadline": 8,
+          "slack": 3
+        }
+      ],
+      "events": [
+        {
+          "tick": 0,
+          "agent": "FEEDER",
+          "agent_id": 0,
+          "job": null,
+          "slot": -1,
+          "event": "FEED_CLOSED"
+        },
+        {
+          "tick": 0,
+          "agent": "BUFFER",
+          "agent_id": 1,
+          "job": null,
+          "slot": -1,
+          "event": "BUFFER_ARMED"
+        },
+        {
+          "tick": 0,
+          "agent": "CHAMBER",
+          "agent_id": 2,
+          "job": "WAFER_A",
+          "slot": 0,
+          "event": "CHAMBER_READY"
+        },
+        {
+          "tick": 1,
+          "agent": "TRANSFER",
+          "agent_id": 8,
+          "job": "WAFER_A",
+          "slot": 0,
+          "event": "TRANSFER_START"
+        },
+        {
+          "tick": 4,
+          "agent": "TRANSFER",
+          "agent_id": 8,
+          "job": "WAFER_A",
+          "slot": 0,
+          "event": "TRANSFER_END"
+        },
+        {
+          "tick": 5,
+          "agent": "BUFFER",
+          "agent_id": 1,
+          "job": "WAFER_A",
+          "slot": 0,
+          "event": "BUFFER_CAPTURE"
+        }
+      ]
+    },
+    "scenario_text": "MOIRAI1 2 3 0 2\nWAFER_A 0 8 3 3 90 1\nWAFER_B 0 7 3 3 70 0\n",
+    "robust": null,
+    "profile_names": [
+      "Current state"
+    ],
+    "policy_text": "PLAN1 1 90 1\n0 0 1 4\n"
+  },
+  "request": {
+    "scenario": {
+      "slots": 2,
+      "available": 3,
+      "delay": 0,
+      "jobs": [
+        {
+          "id": "WAFER_A",
+          "ready": 0,
+          "deadline": 8,
+          "duration": 3,
+          "mask": 3,
+          "value": 90,
+          "mandatory": 1
+        },
+        {
+          "id": "WAFER_B",
+          "ready": 0,
+          "deadline": 7,
+          "duration": 3,
+          "mask": 3,
+          "value": 70,
+          "mandatory": 0
+        }
+      ]
+    }
+  }
+}

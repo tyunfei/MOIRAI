@@ -1,0 +1,6 @@
+# Third-party material and artwork
+
+- Three.js r160 classic build is embedded at the top of `web/app.js` between `MOIRAI_VENDOR_R160_BEGIN` and `MOIRAI_VENDOR_R160_END`. Upstream: https://github.com/mrdoob/three.js/tree/r160 . MIT notice: [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt). The vendor header is retained. No download is necessary to run the final UI.
+- The classical hall, armillary sphere, Fate portraits and four Research illustrations are embedded decorative generated artwork per retained development notes [v2.6](history/V26.md), [v2.9](history/V29.md), [v3.9](history/V39.md). They are not actual photographs of semiconductor equipment or scientific data. Procedural interactive scene geometry is separate from the artwork. The package does not contain a complete original image-generation provenance record; entrant must confirm rights to publish and any source-reference permissions before public release. Avoid unauthorized music, third-party logos and trademarks in the demonstration.
+- QNX is the required target; no proprietary QNX SDK binaries, OS images or licenses are shipped. The project does not imply vendor endorsement. References to external research are links, not bundled papers or figures.
+- Original project code and documentation use the root MIT license. Third-party material remains subject to its own terms.
