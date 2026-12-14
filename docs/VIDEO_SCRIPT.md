@@ -1,4 +1,8 @@
-# Demonstration video — target 2:45 (under three minutes)
+# Demonstration video — original storyboard and release note
+
+The table below preserves the original recording plan, not the final edit's exact timings. The final 2:58 widescreen cut uses real interactions with the portable engine and clearly labeled archived native QNX traces and build evidence. Narration is synthetic. It does not include newly captured footage from the QNX guest; acceptance under the target-device footage rule is for the organizers to determine. The entrant reports uploading the video; the public URL has not been supplied for verification.
+
+## Original recording plan
 
 Record actual screen footage on the tested Windows/QNX configuration. Use your voice; no music required. Show the QNX terminal and real dashboard results; avoid unrelated personal information, keys, license details or unauthorized third-party media. Practice the normal scenario first; keep failed experimental evidence in the repository. Use cuts for slow API calls without misrepresenting the recorded run. The times below are edit targets, not measured execution durations.
 
@@ -14,4 +18,4 @@ Record actual screen footage on the tested Windows/QNX configuration. Use your v
 
 ## Recording checks
 
-Ensure actual target status and capture events are visible and legible. Show native `platform:qnx-native-pulse` and `valid:true` in a successful trace. Do not label model imagery as a real fab or imply stress always passes. Verify final video duration and public accessibility before submitting. If the normal demo fails, retain the trace, diagnose and use a genuine successful run rather than simulate or invent results. Do not show the repository URL or describe it as public until it is actually published.
+Ensure actual target status and capture events are visible and legible. Show native `platform:qnx-native-pulse` and `valid:true` in a successful trace. Do not label model imagery as a real fab or imply stress always passes. Verify final video duration and public accessibility before submitting. If the normal demo fails, retain the trace, diagnose and use a genuine successful run rather than simulate or invent results. The source repository is now public at https://github.com/tyunfei/MOIRAI.
