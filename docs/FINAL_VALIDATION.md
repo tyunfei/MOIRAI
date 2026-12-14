@@ -1,6 +1,6 @@
 # Final QNX regression (MOIRAI UI 3.12)
 
-This additive update installs `tools/final_validation.py` only; no frontend or C++ changes. It exercises the already-running local dashboard API using the standard library, with the same QNX SSH transport as the browser. It requires the v2 renewable-lease and atlas backend.
+The release includes `tools/final_validation.py`, a standard-library validation tool that exercises the already-running local dashboard API using the same QNX SSH transport as the browser. It tests the renewable-lease runtime, scenario planning and atlas backend without modifying the implementation.
 
 1. Keep or start the single QNX VM. Stop the dashboard before rebuilding if a fresh build is needed; run `scripts\build-deploy.cmd` from Command Prompt and confirm successful deployment. Then run `scripts\start-dashboard.cmd` and leave it open.
 2. In another Windows Command Prompt, `cd /d C:\moirai` and run `py -3 tools\final_validation.py` (or `python tools\final_validation.py`).
