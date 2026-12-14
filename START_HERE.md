@@ -1,7 +1,16 @@
-# Start here — MOIRAI release
+# Start here — MOIRAI
 
-1. Read [README](README.md) for the overview and observed results.
-2. Follow [QNX setup](docs/QNX.md) to install your own QNX 8.0 SDK and boot the target, then run the Windows build/deploy and dashboard scripts. The portable host path in README is explicitly non-QNX.
-3. For an interactive tutorial, follow [CODELAB](docs/CODELAB.md).
-4. Read [RESULTS](docs/RESULTS.md) for successful and failed native trials; do not interpret the model as physical safety certification.
-5. For competition publication, follow [SUBMISSION](docs/SUBMISSION.md), including license and public video checks. No repository or video has been published by this package.
+Welcome to MOIRAI. Choose the path that matches what you want to explore.
+
+| Goal | Start here |
+|---|---|
+| Understand the project and its results | [Project overview](README.md) |
+| Inspect genuine QNX evidence without a fresh installation | [Evidence index](evidence/README.md) and [experimental results](docs/RESULTS.md) |
+| Reproduce native QNX execution | [QNX 8.0 setup and deployment](docs/QNX.md) |
+| Learn through a guided exercise | [Codelab](docs/CODELAB.md) |
+| Develop or test on Linux / WSL | [Portable host instructions](README.md#portable-host-development-linux--wsl) |
+| Understand the algorithms and architecture | [Engineering design](docs/ENGINEERING.md) |
+
+The native route requires your own QNX SDP 8.0 and QEMU image. The portable route is useful for exploring the planner and dashboard without QNX; its results are explicitly labeled as host execution. No private keys, SDK binaries or proprietary images are included.
+
+The public repository contains the MIT-licensed source, build instructions, retained experiments and tutorial. See [asset notices](docs/ASSETS.md) and [submission notes](docs/SUBMISSION.md) for the release context. MOIRAI models a simulated cell and is not certified for physical equipment control.
