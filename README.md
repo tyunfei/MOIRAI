@@ -1,10 +1,25 @@
 # MOIRAI — The Threads of Survival
 
+![MOIRAI project identity: The Threads of Survival](docs/media/moirai-banner.svg)
+
+[![Host verification](https://github.com/tyunfei/MOIRAI/actions/workflows/ci.yml/badge.svg)](https://github.com/tyunfei/MOIRAI/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-667c63.svg)](LICENSE)
+![Target: QNX 8.0](https://img.shields.io/badge/Target-QNX%208.0-667c63.svg)
+![Language: C++17](https://img.shields.io/badge/Language-C%2B%2B17-667c63.svg)
+
 **The future must survive the failure.**
+
+[Quick start](#quick-start-native-qnx-on-windows-tested-configuration) · [Architecture](#architecture-and-qnx-specific-implementation) · [Research findings](docs/RESULTS.md) · [Codelab](docs/CODELAB.md) · [Native evidence](evidence/README.md)
 
 A QNX 8.0-native research prototype for recovery-aware admission control and distributed, timed contingency execution in a simulated semiconductor robotic processing cell. A software crash does not undo physical work. MOIRAI asks whether the obligations created by admitting a job can still be recovered if the coordinator disappears.
 
 **Category:** Robotics & Medical (industrial robotics) · **Target:** QNX 8.0.0, x86-64 QEMU · **Toolchain:** QNX SDP 8.0 `q++ -Vgcc_ntox86_64`, C++17 · **UI:** v3.12, Windows/Linux host · **License:** MIT
+
+## Why recoverability matters
+
+A supervisory controller can be restarted, but a wafer already committed to a physical operation cannot be rewound. Time continues to pass; the transfer robot and compatible recovery destinations remain finite resources. MOIRAI asks a different question from ordinary scheduling: **can the system still recover the obligations it creates if its coordinator disappears?**
+
+MOIRAI models a small semiconductor-inspired robotic cell to investigate this question. It admits recoverable work, compiles a contingency policy, and checks whether distributed execution actually satisfies that policy after a deliberate coordinator failure.
 
 ## What makes it different
 
@@ -15,6 +30,14 @@ A QNX 8.0-native research prototype for recovery-aware admission control and dis
 - **CHRONOS — Timing:** QNX private channels, monotonic timer pulses, observed execution lateness and scheduling comparison.
 
 The local dashboard renders a simulated cell and replays measured process events received from QNX over SSH. It is not a live hardware telemetry stream. No external AI API, account, Node dependency or network asset download is required at runtime.
+
+## At a glance
+
+| Plan | Execute | Verify | Explore |
+|---|---|---|---|
+| Exact constrained search and robust common-set admission | Independent QNX agents triggered by renewable lease expiry | Separate model and runtime trace checks | Interactive 3D Mission Control and four research tools |
+
+The main demonstration uses two simulated wafers. With Balanced production, both can be admitted (modeled utility 160). Under the Deadline conflict preset, only mandatory Wafer A is admitted (utility 90). Robust admission retains the common feasible set across enumerated disturbances. A blocked mandatory obligation is explicitly diagnosed rather than silently discarded.
 
 ## Native QNX evidence
 
@@ -35,7 +58,7 @@ The local dashboard renders a simulated cell and replays measured process events
 
 ## Quick start: native QNX on Windows (tested configuration)
 
-Install your own licensed QNX SDP 8.0, x86-64 QEMU target image and QEMU; Python 3.10+, Windows OpenSSH Client and a modern browser. Configure the VM SSH forward and key as explained in [QNX setup](docs/QNX.md). Scripts default to `C:\moirai`, `C:\qnx800`, loopback port 2222, user `qnxuser` and an external key in `C:\QNXWorkspace`. Adapt installation paths as needed. Never include SDK images, licenses or private keys in this repository.
+Install your own licensed QNX SDP 8.0, x86-64 QEMU target image and QEMU; Python 3.10+, Windows OpenSSH Client and a modern browser. Configure the VM SSH forward and key as explained in [QNX setup](docs/QNX.md). The tested checkout was `C:\moirai`; scripts resolve the repository relative to their own location and default to the SDK at `C:\qnx800`, loopback port 2222, user `qnxuser` and an external key in `C:\QNXWorkspace`. Adapt installation paths as needed. Never include SDK images, licenses or private keys in this repository.
 
 From Windows Command Prompt in the repository, with QEMU running:
 
@@ -104,6 +127,27 @@ flowchart TD
 | `evidence/` | Retained native and host results, explicitly separated |
 
 The solver supports up to six jobs and six slots. Robust policies require the profile to be observable before arming; arbitrary failures after arming are outside the verified contract. See [engineering design](docs/ENGINEERING.md), [results](docs/RESULTS.md), [third-party notices](docs/THIRD_PARTY_LICENSES.txt) and [asset provenance](docs/ASSETS.md).
+
+## Documentation and judge's guide
+
+| Start here | What to find |
+|---|---|
+| [Getting started](START_HERE.md) | Choose the native or portable host route |
+| [QNX setup](docs/QNX.md) | SDK, QEMU, trusted SSH, build and native CLI commands |
+| [Engineering design](docs/ENGINEERING.md) | Model, search, robust recourse and runtime architecture |
+| [Experimental results](docs/RESULTS.md) | Benchmark, atlas, validation and scheduling comparison |
+| [Codelab](docs/CODELAB.md) | Guided exercises and independent verification |
+| [Evidence index](evidence/README.md) | Original and final native reports, JSONL traces and certificates |
+| [Third-party material](docs/ASSETS.md) | License notices and artwork provenance |
+| [Competition submission notes](docs/SUBMISSION.md) | Category, QNX connection and release context |
+
+For a quick inspection without installing the SDK, read the [successful native recovery trace](evidence/qnx-final/20261213T193207673319Z/normal-1.jsonl) and [corresponding certificate](evidence/qnx-final/20261213T193207673319Z/normal-1-certificate.json). With Python installed, run:
+
+```sh
+python tools/verify_trace.py evidence/qnx-final/20261213T193207673319Z/normal-1-certificate.json
+```
+
+This checks retained evidence; it does not execute a new native run or authenticate the trace's origin.
 
 ## Reproducibility and responsible scope
 
