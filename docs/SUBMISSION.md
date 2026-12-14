@@ -20,13 +20,13 @@ In a seeded 3,000-case native benchmark, exact search achieved aggregate abstrac
 
 The project is a research prototype, not production equipment control. Future work includes startup and runtime timing characterization, richer state observation, distributed fencing and hardware-in-the-loop validation. The repo provides source, build/run instructions, MIT license, experimental evidence and a reproducible codelab.
 
-## Public repository and video checklist
+## Release and submission checklist
 
 - [ ] Confirm eligibility, development dates and the exact submission deadline from the official event page. The project was developed during the specified period according to the project history; entrant must confirm dates and any applicable AI/third-party terms.
 - [ ] Review asset rights and [ASSETS.md](ASSETS.md); confirm permission for all material before making it public.
-- [ ] Create a public repository with this package's contents at its root; root LICENSE must be detected. Do not publish SDK images, keys, credentials or historical backups.
-- [ ] Confirm README renders and clone/build instructions are accessible. CI is host-only, native proof is separately linked.
-- [ ] Record actual QNX target and dashboard operation, not a mockup. Keep video under 3 minutes, no unlicensed music or unauthorized third-party media/trademarks. Upload publicly to YouTube and verify link while signed out.
+- [x] Publish the project source at [tyunfei/MOIRAI](https://github.com/tyunfei/MOIRAI), including the root MIT license, build instructions and evidence. Do not publish SDK images, keys or credentials.
+- [x] Confirm the README and main documentation are accessible and the release host CI passed. Native evidence is separately linked; CI is not native QNX validation.
+- [ ] Confirm the final public YouTube video and its compliance with the target-device footage requirement. The 2:58 final edit contains actual interactive local execution, labeled archived native QNX evidence, and synthetic narration; it does not contain newly captured target-device footage. Verify public playback, media rights and any required disclosures before submission.
 - [ ] Paste public repository URL, public video URL, choose Robotics & Medical, supply description and QNX evidence references. For tutorial bonus, use public `docs/CODELAB.md` URL if eligible and rehearsed. Submit and verify receipt.
 
-No public repository, video, competition entry or bonus claim is created by this ZIP.
+The repository is public. The entrant reports uploading the final video to YouTube; its URL and public playback have not been independently verified here. The competition entry and bonus claim must be completed on the submission form.
