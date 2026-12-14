@@ -33,6 +33,18 @@ The local dashboard renders a simulated cell and replays measured process events
 
 ## At a glance
 
+<table>
+<tr>
+<td width="62%" valign="top">
+<h3>From mathematical policy to native recovery</h3>
+<p>Compile the recoverable workload, verify its constraints, then terminate the coordinator and observe the independent recovery agents execute their preloaded policies.</p>
+<p><strong>3,000</strong> seeded benchmark cases · <strong>+24.62%</strong> aggregate modeled utility · <strong>0</strong> reported planner invariant failures.</p>
+<p><a href="docs/RESULTS.md">Explore the measured results</a> · <a href="docs/CODELAB.md">Follow the hands-on codelab</a></p>
+</td>
+<td width="38%" align="center"><img src="docs/media/portal-artwork.webp" alt="Original MOIRAI armillary sphere artwork from the v3.12 Discover interface" width="300"/><br/><sub>Original v3.12 interface artwork — not a screenshot or measured data.</sub></td>
+</tr>
+</table>
+
 | Plan | Execute | Verify | Explore |
 |---|---|---|---|
 | Exact constrained search and robust common-set admission | Independent QNX agents triggered by renewable lease expiry | Separate model and runtime trace checks | Interactive 3D Mission Control and four research tools |
@@ -58,9 +70,17 @@ The main demonstration uses two simulated wafers. With Balanced production, both
 
 ## Quick start: native QNX on Windows (tested configuration)
 
+Clone the public repository (or download its ZIP from GitHub):
+
+```cmd
+git clone https://github.com/tyunfei/MOIRAI.git
+cd MOIRAI
+```
+
+
 Install your own licensed QNX SDP 8.0, x86-64 QEMU target image and QEMU; Python 3.10+, Windows OpenSSH Client and a modern browser. Configure the VM SSH forward and key as explained in [QNX setup](docs/QNX.md). The tested checkout was `C:\moirai`; scripts resolve the repository relative to their own location and default to the SDK at `C:\qnx800`, loopback port 2222, user `qnxuser` and an external key in `C:\QNXWorkspace`. Adapt installation paths as needed. Never include SDK images, licenses or private keys in this repository.
 
-From Windows Command Prompt in the repository, with QEMU running:
+From Windows Command Prompt in the repository, with QEMU running (if stopped, launch `scripts\start-qnx.cmd` in a separate window first):
 
 ```cmd
 scripts\build-deploy.cmd
@@ -140,6 +160,13 @@ The solver supports up to six jobs and six slots. Robust policies require the pr
 | [Evidence index](evidence/README.md) | Original and final native reports, JSONL traces and certificates |
 | [Third-party material](docs/ASSETS.md) | License notices and artwork provenance |
 | [Competition submission notes](docs/SUBMISSION.md) | Category, QNX connection and release context |
+
+### Quick evidence walkthrough (no QNX installation required)
+
+1. Inspect the [target identity](evidence/qnx-final/20261213T193207673319Z/target.json) to confirm QNX 8.0.0 x86-64.
+2. Inspect the [successful native run](evidence/qnx-final/20261213T193207673319Z/normal-1.jsonl): locate `COORDINATOR_KILLED`, both `BUFFER_CAPTURE` events and the final `valid:true` summary. Compare coordinator and agent PIDs.
+3. Compare the [nominal plan](evidence/qnx-final/20261213T193207673319Z/plan-balanced.json) with the [deadline-conflict plan](evidence/qnx-final/20261213T193207673319Z/plan-default.json) and the [robust buffer-loss execution](evidence/qnx-final/20261213T193207673319Z/robust-buffer-loss-run.jsonl).
+4. Read the [seeded benchmark](evidence/qnx-final/20261213T193207673319Z/benchmark.json) and [research results](docs/RESULTS.md) for the measured improvement, test conditions and limitations.
 
 For a quick inspection without installing the SDK, read the [successful native recovery trace](evidence/qnx-final/20261213T193207673319Z/normal-1.jsonl) and [corresponding certificate](evidence/qnx-final/20261213T193207673319Z/normal-1-certificate.json). With Python installed, run:
 
