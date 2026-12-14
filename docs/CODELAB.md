@@ -4,7 +4,7 @@
 
 ## 0. Set up the native target
 
-Follow [QNX.md](QNX.md) to obtain your own SDP 8.0 and QEMU guest. Start the guest, set up trusted loopback SSH, and run `scripts\build-deploy.cmd` in Windows CMD from the repository root. Expect a QNX 8.0.0 x86_64 identity, successful compilation, a verified balanced policy and successful normal execution. If any step fails, resolve the actual error; do not replace the target output with host results. Keep the VM running. The setup/build workflow was exercised by the entrant; the full tutorial sequence below has not been separately rehearsed end-to-end during packaging.
+Follow [QNX.md](QNX.md) to obtain your own SDP 8.0 and QEMU guest. Start the guest, set up trusted loopback SSH, and run `scripts\build-deploy.cmd` in Windows CMD from the repository root. Expect a QNX 8.0.0 x86_64 identity, successful compilation, a verified balanced policy and successful normal execution. If any step fails, resolve the actual error; do not replace the target output with host results. Keep the VM running. The native setup/build workflow and the CLI planning, valid-policy verification, deliberately invalid-policy rejection, normal recovery and 3,000-case benchmark exercises were rehearsed on the entrant's QNX 8.0.0 x86-64 guest. Dashboard/API exercises are covered by the retained native validation suites; the complete interactive tutorial has not been separately rehearsed end to end.
 
 ## 1. Understand recoverability
 
@@ -28,7 +28,7 @@ printf 'PLAN1 1 999 2\n0 0 1 4\n1 1 5 8\n' > invalid.policy
 ./moirai verify balanced.smoke.txt invalid.policy
 ```
 
-Expected: invalid, because the claimed utility is incorrect. The verifier is in `src/verifier.cpp`; it checks the model constraints independently of search. It does not prove optimality, physical safety or source provenance.
+Expected (confirmed in the native CLI rehearsal): `{"valid":false,"reason":"incorrect utility"}`. The verifier is in `src/verifier.cpp`; it checks the model constraints independently of search. It does not prove optimality, physical safety or source provenance.
 
 ## 3. Compile robust admission
 
@@ -45,6 +45,14 @@ Turn robust mode off and compile Balanced production. Run coordinator terminatio
 The coordinator is really killed and reaped. Independent processes, with preloaded policies, wait for lease expiry and execute modeled actions. Check the coordinator PID differs from agent PIDs, both `BUFFER_CAPTURE` events exist and summary is `valid:true`, `platform:qnx-native-pulse`. A failed trace remains a failure. Read the `Clock` implementation in `src/runtime.cpp` for the private channel, timer pulse and absolute monotonic wait under `__QNXNTO__`.
 
 ## 5. Check and replay evidence
+
+You can first verify a retained successful QNX certificate from the repository root without starting a VM:
+
+```cmd
+py -3 tools\verify_trace.py evidence\qnx-final\20261213T193207673319Z\normal-1-certificate.json
+```
+
+On Linux/WSL, use `python3` and forward slashes. A valid certificate demonstrates structural and timing consistency of the retained trace, not cryptographic provenance or a new native execution.
 
 Export a certificate from a dashboard run. In Windows CMD:
 
